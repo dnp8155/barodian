@@ -35,8 +35,8 @@ export function Hero({ content }) {
       {/* Hero Content */}
       <div className="relative mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-end px-5 pb-20 pt-28 sm:px-8 lg:min-h-[90vh] lg:justify-center lg:px-12 lg:pb-32">
         <div className="max-w-3xl">
-          {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D88A32]/40 bg-[#2D1219]/80 px-4 py-1.5 backdrop-blur-md">
+          {/* Eyebrow Pill with subtle float animation */}
+          <div className="animate-float inline-flex items-center gap-2.5 rounded-full border border-[#D88A32]/40 bg-[#2D1219]/80 px-4 py-1.5 backdrop-blur-md shadow-lg shadow-[#D88A32]/10">
             <Sparkles className="h-3.5 w-3.5 text-[#D88A32] animate-spin-slow" />
             <span className="eyebrow text-[#D88A32] font-semibold tracking-[0.24em]">
               {pick(content, "hero_eyebrow") || t("hero.eyebrow")}

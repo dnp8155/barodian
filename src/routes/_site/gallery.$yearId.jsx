@@ -106,7 +106,7 @@ function YearPage() {
                 key={photo.id}
                 type="button"
                 onClick={() => setOpenIndex(index)}
-                className="group relative block overflow-hidden bg-[#F1E9DA]"
+                className="group relative block overflow-hidden rounded-xl border border-gold/30 bg-[#F1E9DA] shadow-sm transition-all duration-400 hover:-translate-y-1.5 hover:border-[#D88A32] hover:shadow-xl"
                 aria-label={`Open photograph ${index + 1}`}
               >
                 <Image
@@ -117,8 +117,17 @@ function YearPage() {
                     `Ganpati Utsav ${year.year}, Vadodara — photograph ${index + 1}`
                   }
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-108 group-hover:brightness-105"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 p-3.5 text-left opacity-0 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 translate-y-2">
+                  <p className="font-display text-xs text-[#F8F4EC] line-clamp-1">
+                    {pick(photo, "caption") || `${year.year} Celebration`}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 font-body text-[9px] font-semibold uppercase tracking-wider text-[#D88A32]">
+                    Expand Photo ↗
+                  </span>
+                </div>
               </button>
             ))}
           </div>
