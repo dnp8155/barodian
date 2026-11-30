@@ -68,7 +68,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }) {
           key={photo.id}
           src={photo.image}
           alt={photo.alt_text || caption || "Ganpati celebration photograph"}
-          className="h-[64vh] w-full max-w-5xl"
+          className="h-[64vh] w-full max-w-5xl object-contain"
           fittingType="fit"
         />
 

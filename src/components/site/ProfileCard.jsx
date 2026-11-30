@@ -16,7 +16,7 @@ export function ProfileCard({ item, to, nameField = "name", descriptionField = "
             <Image
               src={item.profile_image}
               alt={name}
-              className="h-full w-full transition-transform duration-700 group-hover:scale-[1.05]"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
             />
           ) : (
             <div className="mandana h-full w-full opacity-60" aria-hidden="true" />

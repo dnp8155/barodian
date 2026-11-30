@@ -20,7 +20,8 @@ export function YearCard({ year, photoCount = 0, offset = false }) {
             <Image
               src={year.cover_image}
               alt={`Ganpati celebration in ${year.year}`}
-              className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]"
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           ) : (
             <div className="mandana h-full w-full opacity-70" aria-hidden="true" />

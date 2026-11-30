@@ -46,6 +46,10 @@
     "footer_description": {
       "type": "string",
       "title": "Footer description"
+    },
+    "gallery_sheet_url": {
+      "type": "string",
+      "title": "Gallery Google Sheet link"
     }
   },
   "rls": {
@@ -65,5 +69,6 @@
         "role": "admin"
       }
     }
-  }
+  },
+  "required": []
 }

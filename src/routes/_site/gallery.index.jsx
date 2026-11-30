@@ -10,11 +10,11 @@ export const Route = createFileRoute("/_site/gallery/")({
   loader: () => getGalleryYears(),
   head: () => ({
     meta: [
-      { title: "Ganpati Gallery 2006–2026 — Barodian" },
+      { title: "Ganpati Gallery — Barodian" },
       {
         name: "description",
         content:
-          "Browse two decades of Vadodara's Ganpati celebrations, year by year — photographs from 2006 to 2026 in the Barodian archive.",
+          "Browse two decades of Vadodara's Ganpati celebrations, year by year — thousands of photographs preserved in the Barodian archive.",
       },
       { property: "og:title", content: "Ganpati Gallery — Barodian" },
     ],

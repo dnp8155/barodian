@@ -80,7 +80,16 @@ function SettingsAdmin() {
           <TextField label="Facebook URL" value={settings.facebook} onChange={(v) => setSettings({ ...settings, facebook: v })} />
           <TextField label="YouTube URL" value={settings.youtube} onChange={(v) => setSettings({ ...settings, youtube: v })} />
           <TextField label="Address" value={settings.address} onChange={(v) => setSettings({ ...settings, address: v })} />
+          <TextField
+            label="Gallery Google Sheet link"
+            value={settings.gallery_sheet_url}
+            onChange={(v) => setSettings({ ...settings, gallery_sheet_url: v })}
+          />
         </div>
+        <p className="mt-3 font-body text-[12px] leading-relaxed text-foreground/45">
+          When a Sheet link is set, the gallery shows photographs straight from that Sheet (columns: year, image,
+          caption_en, caption_gu, alt_text, order, published) and stored photo records are ignored.
+        </p>
         <div className="mt-5">
           <TextAreaField label="Footer description" rows={3} value={settings.footer_description} onChange={(v) => setSettings({ ...settings, footer_description: v })} />
         </div>

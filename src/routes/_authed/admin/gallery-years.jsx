@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, FolderOpen } from "lucide-react";
 import { toast } from "sonner";
 import { createFileRoute } from "@tanstack/react-router";
 import { base44 } from "@/api/base44Client";
@@ -8,6 +8,7 @@ import { Image } from "@/components/ui/image";
 import { AdminHeader, AdminButton } from "@/components/admin/AdminHeader";
 import { BilingualField, TextField, TextAreaField, ToggleField } from "@/components/admin/fields";
 import { ImageField } from "@/components/admin/ImageFields";
+import DriveYearSyncDialog from "@/components/admin/DriveYearSyncDialog";
 
 export const Route = createFileRoute("/_authed/admin/gallery-years")({ component: GalleryYearsAdmin });
 
@@ -29,6 +30,7 @@ function GalleryYearsAdmin() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
+  const [driveOpen, setDriveOpen] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -111,15 +113,21 @@ function GalleryYearsAdmin() {
         title="Gallery Years"
         description="Every year of the archive. Photographs are managed under Gallery Photos."
         action={
-          <AdminButton
-            onClick={() => {
-              setForm({ ...EMPTY, year: (years[0]?.year ?? new Date().getFullYear()) + 1 });
-              setOpen(true);
-            }}
-          >
-            <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-            Add year
-          </AdminButton>
+          <div className="flex gap-2">
+            <AdminButton variant="outline" onClick={() => setDriveOpen(true)}>
+              <FolderOpen className="h-3.5 w-3.5" strokeWidth={2} />
+              Sync from Drive
+            </AdminButton>
+            <AdminButton
+              onClick={() => {
+                setForm({ ...EMPTY, year: (years[0]?.year ?? new Date().getFullYear()) + 1 });
+                setOpen(true);
+              }}
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+              Add year
+            </AdminButton>
+          </div>
         }
       />
 
@@ -202,6 +210,12 @@ function GalleryYearsAdmin() {
           </div>
         </DialogContent>
       </Dialog>
+
+      <DriveYearSyncDialog
+        open={driveOpen}
+        onOpenChange={setDriveOpen}
+        onImported={load}
+      />
     </div>
   );
 }

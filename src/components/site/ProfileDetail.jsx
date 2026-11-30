@@ -25,7 +25,7 @@ export function ProfileDetail({ item, backTo, backLabel }) {
         <div className="lg:col-span-5">
           <div className="img-warm overflow-hidden bg-[#F1E9DA]">
             {item.profile_image ? (
-              <Image src={item.profile_image} alt={name} className="aspect-[4/5] w-full" />
+              <Image src={item.profile_image} alt={name} className="aspect-[4/5] w-full object-cover" />
             ) : (
               <div className="mandana aspect-[4/5] w-full opacity-70" aria-hidden="true" />
             )}
@@ -102,7 +102,7 @@ export function ProfileDetail({ item, backTo, backLabel }) {
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
             {gallery.map((src, index) => (
               <div key={`${src}-${index}`} className="img-warm overflow-hidden bg-[#F1E9DA]">
-                <Image src={src} alt={`${name} work ${index + 1}`} className="aspect-[4/5] w-full" />
+                <Image src={src} alt={`${name} work ${index + 1}`} className="aspect-[4/5] w-full object-cover" />
               </div>
             ))}
           </div>

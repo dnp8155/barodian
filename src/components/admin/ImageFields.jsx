@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, X, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Image } from "@/components/ui/image";
+import { toDisplayImageUrl } from "@/lib/drive";
 
 async function uploadOne(file) {
   const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
@@ -11,6 +12,14 @@ async function uploadOne(file) {
 export function ImageField({ label, value, onChange }) {
   const inputRef = useRef(null);
   const [busy, setBusy] = useState(false);
+  const [link, setLink] = useState("");
+
+  const applyLink = () => {
+    const next = toDisplayImageUrl(link);
+    if (!next) return;
+    onChange(next);
+    setLink("");
+  };
 
   const handleFiles = async (event) => {
     const file = event.target.files?.[0];
@@ -47,6 +56,28 @@ export function ImageField({ label, value, onChange }) {
               <X className="h-3 w-3" /> Remove
             </button>
           )}
+          <div className="flex items-center gap-1.5">
+            <input
+              value={link}
+              onChange={(event) => setLink(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter") {
+                  event.preventDefault();
+                  applyLink();
+                }
+              }}
+              placeholder="Paste image or Drive link"
+              className="w-40 border border-gold/40 bg-white/60 px-2 py-1.5 font-body text-[11px] text-foreground/70 outline-none placeholder:text-foreground/35 focus:border-primary"
+            />
+            <button
+              type="button"
+              onClick={applyLink}
+              disabled={!link.trim()}
+              className="border border-gold/50 px-2.5 py-1.5 font-body text-[10px] uppercase tracking-[0.14em] text-primary/80 transition-colors hover:border-primary hover:text-primary disabled:opacity-40"
+            >
+              Use
+            </button>
+          </div>
         </div>
       </div>
     </div>

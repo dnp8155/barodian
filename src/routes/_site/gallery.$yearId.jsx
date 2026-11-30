@@ -1,37 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { Lightbox } from "@/components/gallery/Lightbox";
-import { PageIntro } from "@/components/site/PageIntro";
 import { useLanguage } from "@/lib/LanguageContext";
-import { getGalleryYear } from "@/lib/server-fns";
+import { getGalleryPhotos, getGalleryYear } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/gallery/$yearId")({
   loader: ({ params }) => getGalleryYear({ data: { yearId: params.yearId } }),
   head: ({ loaderData }) => {
     const year = loaderData?.year;
     const title = year ? `${year.year} Ganpati Memories — Barodian` : "Gallery — Barodian";
-    return {
-      meta: [
-        { title },
-        {
-          name: "description",
-          content: year
-            ? `Photographs from the ${year.year} Ganpati celebrations in Vadodara, preserved in the Barodian archive.`
-            : "The Barodian Ganpati archive.",
-        },
-        { property: "og:title", content: title },
-      ],
-    };
+    const meta = [
+      { title },
+      {
+        name: "description",
+        content: year
+          ? `Photographs from the ${year.year} Ganpati celebrations in Vadodara, preserved in the Barodian archive.`
+          : "The Barodian Ganpati archive.",
+      },
+      { property: "og:title", content: title },
+    ];
+    if (year?.cover_image) meta.push({ property: "og:image", content: year.cover_image });
+    return { meta };
   },
   component: YearPage,
 });
 
 function YearPage() {
   const data = Route.useLoaderData();
+  const loadMore = useServerFn(getGalleryPhotos);
   const { t, pick } = useLanguage();
+  const [photos, setPhotos] = useState(data?.photos ?? []);
+  const [cursor, setCursor] = useState(data?.nextCursor ?? null);
+  const [loading, setLoading] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
+
+  useEffect(() => {
+    setPhotos(data?.photos ?? []);
+    setCursor(data?.nextCursor ?? null);
+  }, [data]);
 
   if (!data) {
     return (
@@ -45,9 +54,21 @@ function YearPage() {
     );
   }
 
-  const { year, photos } = data;
+  const { year, total } = data;
   const title = pick(year, "title") || String(year.year);
   const description = pick(year, "description");
+
+  const handleLoadMore = async () => {
+    if (!cursor || loading) return;
+    setLoading(true);
+    try {
+      const page = await loadMore({ data: { yearId: year.id, cursor } });
+      setPhotos((previous) => [...previous, ...page.photos]);
+      setCursor(page.nextCursor);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
@@ -63,13 +84,13 @@ function YearPage() {
         </h1>
         {description && <p className="mt-6 max-w-2xl font-body text-[15px] leading-[1.85] text-foreground/65 sm:text-base">{description}</p>}
         <p className="mt-6 eyebrow text-foreground/40">
-          {photos.length} {photos.length === 1 ? t("common.photo") : t("common.photos")}
+          {total} {total === 1 ? t("common.photo") : t("common.photos")}
         </p>
       </div>
 
       {year.cover_image && (
         <div className="mt-10 overflow-hidden">
-          <Image src={year.cover_image} alt={`${year.year} cover photograph`} className="h-[42vh] w-full sm:h-[58vh]" />
+          <Image src={year.cover_image} alt={`${year.year} cover photograph`} className="h-[42vh] w-full object-cover sm:h-[58vh]" />
         </div>
       )}
 
@@ -78,23 +99,41 @@ function YearPage() {
           {t("gallery.noPhotos")}
         </p>
       ) : (
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          {photos.map((photo, index) => (
-            <button
-              key={photo.id}
-              type="button"
-              onClick={() => setOpenIndex(index)}
-              className="group relative block overflow-hidden bg-[#F1E9DA]"
-              aria-label={`Open photograph ${index + 1}`}
-            >
-              <Image
-                src={photo.image}
-                alt={photo.alt_text || pick(photo, "caption") || `${year.year} celebration`}
-                className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+            {photos.map((photo, index) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setOpenIndex(index)}
+                className="group relative block overflow-hidden bg-[#F1E9DA]"
+                aria-label={`Open photograph ${index + 1}`}
+              >
+                <Image
+                  src={photo.image}
+                  alt={
+                    photo.alt_text ||
+                    pick(photo, "caption") ||
+                    `Ganpati Utsav ${year.year}, Vadodara — photograph ${index + 1}`
+                  }
+                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+              </button>
+            ))}
+          </div>
+
+          {cursor && (
+            <div className="mt-12 flex flex-col items-center gap-3">
+              <button type="button" onClick={handleLoadMore} disabled={loading} className="btn-outline">
+                {loading ? t("common.loading") : t("gallery.loadMore")}
+              </button>
+              <p className="eyebrow text-foreground/40">
+                {photos.length} / {total}
+              </p>
+            </div>
+          )}
+        </>
       )}
 
       {openIndex !== null && (
