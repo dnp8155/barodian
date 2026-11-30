@@ -57,6 +57,7 @@ const Image = React.forwardRef(
     }
 
     const imageProps = {
+      referrerPolicy: "no-referrer",
       ...props,
       className: preview && preview.sourceClassName === props.className ? preview.className : props.className,
       onError: handleError,
