@@ -1,5 +1,6 @@
 import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { Hero } from "@/components/home/Hero";
+import { YearStrip, QuickStats } from "@/components/home/YearStrip";
 import { IntroSection } from "@/components/home/IntroSection";
 import { ArchiveSection } from "@/components/home/ArchiveSection";
 import { MurtikarSection } from "@/components/home/MurtikarSection";
@@ -37,6 +38,8 @@ function HomePage() {
   return (
     <>
       <Hero content={homepage} />
+      <YearStrip years={years} />
+      <QuickStats />
       <IntroSection content={homepage} />
       <ArchiveSection years={years} content={homepage} />
       <MurtikarSection items={murtikars} />

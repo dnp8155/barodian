@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Share2, Download } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { useLanguage } from "@/lib/LanguageContext";
 
@@ -33,25 +33,66 @@ export function Lightbox({ photos, index, onClose, onNavigate }) {
   if (!photo) return null;
   const caption = pick(photo, "caption");
 
+  const shareToWhatsapp = () => {
+    const text = encodeURIComponent(
+      `Vadodara Ganesh Utsav photo on Barodian Archive: ${photo.image}`
+    );
+    window.open(`https://api.whatsapp.com/send?text=${text}`, "_blank");
+  };
+
+  const downloadImage = () => {
+    const a = document.createElement("a");
+    a.href = photo.image;
+    a.download = `barodian-ganesh-utsav-${photo.id || "photo"}.jpg`;
+    a.target = "_blank";
+    a.rel = "noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={caption || t("gallery.eyebrow")}
-      className="fixed inset-0 z-[80] flex flex-col bg-[#1C0D11]/97"
+      className="fixed inset-0 z-[80] flex flex-col bg-[#160A0D]/98 backdrop-blur-xl"
     >
       <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-        <p className="eyebrow text-[#F8F4EC]/55">
-          {index + 1} / {photos.length}
+        <p className="font-display text-sm tracking-wider text-[#F8F4EC]/75">
+          {index + 1} <span className="text-[#D88A32]">/</span> {photos.length}
         </p>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label={t("common.close")}
-          className="flex h-11 w-11 items-center justify-center text-[#F8F4EC]/70 transition-colors hover:text-[#F8F4EC]"
-        >
-          <X className="h-5 w-5" strokeWidth={1.5} />
-        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={shareToWhatsapp}
+            title="Share to WhatsApp"
+            className="flex h-10 items-center gap-1.5 rounded-lg border border-[#F8F4EC]/20 bg-white/5 px-3 text-xs font-medium text-[#F8F4EC]/80 transition-colors hover:border-[#25D366] hover:bg-[#25D366]/15 hover:text-[#25D366]"
+          >
+            <Share2 className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={downloadImage}
+            title="Download photograph"
+            className="flex h-10 items-center gap-1.5 rounded-lg border border-[#F8F4EC]/20 bg-white/5 px-3 text-xs font-medium text-[#F8F4EC]/80 transition-colors hover:border-[#D88A32] hover:bg-[#D88A32]/15 hover:text-[#D88A32]"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Download</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("common.close")}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#F8F4EC]/20 text-[#F8F4EC]/70 transition-colors hover:border-[#F8F4EC] hover:bg-white/10 hover:text-[#F8F4EC]"
+          >
+            <X className="h-5 w-5" strokeWidth={1.5} />
+          </button>
+        </div>
       </div>
 
       <div className="relative flex flex-1 items-center justify-center px-3 sm:px-16">

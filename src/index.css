@@ -204,6 +204,40 @@
     animation: fade-in 1.2s ease-out both;
   }
 
+  @keyframes pulse-subtle {
+    0%, 100% {
+      transform: scale(1.05);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  .animate-pulse-subtle {
+    animation: pulse-subtle 18s ease-in-out infinite;
+  }
+
+  @keyframes spin-slow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   .img-warm img {
     transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.8s ease-out;
   }
