@@ -91,7 +91,7 @@ function AboutPage() {
             {t("about.title")}
           </h1>
           <p className="mt-5 max-w-2xl font-body text-[15px] leading-relaxed text-[#F1E7DA]/85 sm:text-lg">
-            A digital sanctuary dedicated to Vadodara's rich cultural heartbeat — preserving 20 years of devotion, heritage, and the artisans who create it.
+            {t("about.heroDesc")}
           </p>
         </div>
       </section>
@@ -100,11 +100,11 @@ function AboutPage() {
       <section className="border-b border-[#B99A65]/30 bg-gradient-to-r from-[#F4EEE2] via-[#FAF7F2] to-[#F4EEE2] py-14">
         <div className="mx-auto max-w-[1100px] px-5 text-center sm:px-8">
           <p className="font-display text-xl italic leading-relaxed text-[#702D38] sm:text-2xl lg:text-3xl">
-            “Culture stays alive only when it is passionately remembered. Barodian exists so that no year of Baroda’s devotion quietly fades away.”
+            {t("about.quote")}
           </p>
           <div className="mt-6 flex items-center justify-center gap-3">
             <span className="h-px w-10 bg-[#D88A32]" />
-            <span className="eyebrow font-semibold text-[#D88A32]">Our Core Belief</span>
+            <span className="eyebrow font-semibold text-[#D88A32]">{t("about.coreBelief")}</span>
             <span className="h-px w-10 bg-[#D88A32]" />
           </div>
         </div>
@@ -205,12 +205,12 @@ function AboutPage() {
 
         {/* Call to Action Banner */}
         <div className="mt-24 rounded-2xl bg-[#702D38] p-10 text-center text-[#F8F4EC] shadow-2xl sm:p-14 lg:p-16">
-          <span className="eyebrow text-[#D88A32]">Begin the Journey</span>
+          <span className="eyebrow text-[#D88A32]">{t("about.ctaEyebrow")}</span>
           <h3 className="mt-4 font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
-            Explore Two Decades of Devotion
+            {t("about.ctaTitle")}
           </h3>
           <p className="mx-auto mt-4 max-w-xl font-body text-sm text-[#F1E7DA]/80 sm:text-base">
-            Take a walk down Vadodara's historic streets. Relive the grand celebrations from 2006 to 2026.
+            {t("about.ctaDesc")}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row sm:items-center">
             <Link
@@ -224,7 +224,7 @@ function AboutPage() {
               to="/contact"
               className="inline-flex min-h-[50px] items-center justify-center rounded-lg border border-[#F8F4EC]/40 bg-white/5 px-8 font-display text-xs font-medium uppercase tracking-[0.2em] text-[#F8F4EC] transition-all duration-300 hover:bg-white/15"
             >
-              Contribute a Memory
+              {t("about.contribute")}
             </Link>
           </div>
         </div>

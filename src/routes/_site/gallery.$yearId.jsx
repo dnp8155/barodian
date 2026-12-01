@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Search } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { Lightbox } from "@/components/gallery/Lightbox";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -36,6 +36,7 @@ function YearPage() {
   const [cursor, setCursor] = useState(data?.nextCursor ?? null);
   const [loading, setLoading] = useState(false);
   const [openIndex, setOpenIndex] = useState(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     setPhotos(data?.photos ?? []);
@@ -100,8 +101,36 @@ function YearPage() {
         </p>
       ) : (
         <>
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-            {photos.map((photo, index) => (
+          <div className="mt-10 flex flex-col gap-4 border-y border-gold/40 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="eyebrow text-foreground/45">
+              {photos.filter((p) => {
+                const q = query.trim().toLowerCase();
+                if (!q) return true;
+                return [p.caption_en, p.caption_gu, p.alt_text].filter(Boolean).join(" ").toLowerCase().includes(q);
+              }).length}{" "}
+              {t("common.photos")}
+            </span>
+            <div className="relative w-full sm:max-w-xs">
+              <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/35" strokeWidth={1.5} />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={t("gallery.searchPlaceholder")}
+                aria-label={t("gallery.searchPlaceholder")}
+                className="w-full border-b border-gold/50 bg-transparent py-2 pl-6 pr-2 font-body text-sm text-foreground placeholder:text-foreground/35 focus:border-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+            {photos
+              .filter((p) => {
+                const q = query.trim().toLowerCase();
+                if (!q) return true;
+                return [p.caption_en, p.caption_gu, p.alt_text].filter(Boolean).join(" ").toLowerCase().includes(q);
+              })
+              .map((photo, index) => (
               <button
                 key={photo.id}
                 type="button"
@@ -117,6 +146,7 @@ function YearPage() {
                     `Ganpati Utsav ${year.year}, Vadodara — photograph ${index + 1}`
                   }
                   loading="lazy"
+                  thumbWidth={600}
                   className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-108 group-hover:brightness-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

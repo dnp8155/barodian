@@ -28,14 +28,24 @@ const Image = React.forwardRef(
       focalPointX,
       focalPointY,
       quality = 90,
+      thumbWidth,
       onError,
+      onLoad,
       ...props
     },
     ref
   ) => {
     const [previewSource, setPreviewSource] = React.useState(null)
+    const [loaded, setLoaded] = React.useState(false)
     const preview = previewSource?.source === source ? previewSource : null
-    const src = preview ? preview.value : source
+    const rawSrc = preview ? preview.value : source
+    const src = React.useMemo(() => {
+      if (!thumbWidth || typeof rawSrc !== "string") return rawSrc
+      if (rawSrc.includes("lh3.googleusercontent.com/d/")) {
+        return rawSrc.replace(/=w\d+$/, `=w${thumbWidth}`)
+      }
+      return rawSrc
+    }, [rawSrc, thumbWidth])
     const replaceSource = (value, className) => setPreviewSource({
       source, value, className, sourceClassName: props.className,
     })
@@ -79,7 +89,17 @@ const Image = React.forwardRef(
       const isErrorMode = mode === IMAGE_LOAD_MODE.FALLBACK
       const imageSrc = isErrorMode ? FALLBACK_IMAGE_URL : getOriginalImageUrl(src, parsedSource)
       return (
-        <img ref={ref} src={imageSrc} {...imageProps} data-error-image={isErrorMode || undefined} />
+        <img
+          ref={ref}
+          src={imageSrc}
+          {...imageProps}
+          onLoad={(e) => {
+            setLoaded(true)
+            onLoad?.(e)
+          }}
+          className={`${imageProps.className || ""} ${!loaded ? "shimmer-loading" : ""}`}
+          data-error-image={isErrorMode || undefined}
+        />
       )
     }
 

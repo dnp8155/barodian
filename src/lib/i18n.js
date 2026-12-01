@@ -221,6 +221,54 @@ export const dict = {
   "admin.logout": { en: "Logout", gu: "લૉગ આઉટ" },
   "admin.viewSite": { en: "View website", gu: "વેબસાઇટ જુઓ" },
   "admin.denied": { en: "This area is for administrators only.", gu: "આ વિસ્તાર ફક્ત એડમિન માટે છે." },
+
+  "strip.title": { en: "Utsav Archive", gu: "ઉત્સવ આર્કાઇવ" },
+  "strip.badge": { en: "20+ Years", gu: "૨૦+ વર્ષ" },
+  "strip.subtitle": { en: "Browse historic Ganpati memories from Vadodara (2006 – 2026)", gu: "વડોદરાના ૨૦૦૬ થી ૨૦૨૬ સુધીના ઐતિહાસિક ગણપતિ ફોટા જુઓ" },
+  "strip.allYears": { en: "All Years →", gu: "બધાં વર્ષો →" },
+
+  "stats.photosVal": { en: "3,800+", gu: "૩,૮૦૦+" },
+  "stats.photosLabel": { en: "Historic Photos", gu: "ઐતિહાસિક ફોટા" },
+  "stats.photosSub": { en: "Preserved high-res archive", gu: "સાચવેલ હાઇ-રેઝોલ્યુશન આર્કાઇવ" },
+  "stats.yearsVal": { en: "2006–2026", gu: "૨૦૦૬–૨૦૨૬" },
+  "stats.yearsLabel": { en: "20 Years of Utsav", gu: "ઉત્સવના ૨૦ વર્ષ" },
+  "stats.yearsSub": { en: "Two decades of devotion", gu: "ભક્તિના બે દાયકા" },
+  "stats.murtikarsVal": { en: "100+ Murtikars", gu: "૧૦૦+ મૂર્તિકાર" },
+  "stats.murtikarsLabel": { en: "Master Artisans", gu: "કુશળ કલાકારો" },
+  "stats.murtikarsSub": { en: "Preserving traditional clay art", gu: "પરંપરાગત માટી કલાનું જતન" },
+  "stats.soundVal": { en: "Dhol & DJ", gu: "ઢોલ અને ડીજે" },
+  "stats.soundLabel": { en: "Sound of Vadodara", gu: "વડોદરાનો નાદ" },
+  "stats.soundSub": { en: "Rhythm & spirit of the city", gu: "શહેરનો તાલ અને ઉત્સાહ" },
+
+  "lightbox.whatsapp": { en: "WhatsApp", gu: "વોટ્સએપ" },
+  "lightbox.download": { en: "Download", gu: "ડાઉનલોડ" },
+  "gallery.searchPlaceholder": { en: "Search by mandal, area or caption…", gu: "મંડળ, વિસ્તાર અથવા કેપ્શનથી શોધો…" },
+  "directory.allAreas": { en: "All Areas", gu: "બધા વિસ્તારો" },
+  "yearCard.viewArchive": { en: "View Archive →", gu: "આર્કાઇવ જુઓ →" },
+
+  "about.heroDesc": {
+    en: "A digital sanctuary dedicated to Vadodara's rich cultural heartbeat — preserving 20 years of devotion, heritage, and the artisans who create it.",
+    gu: "વડોદરાની સમૃદ્ધ સાંસ્કૃતિક ધબકારને સમર્પિત ડિજિટલ આર્કાઇવ — ભક્તિ, પરંપરા અને કલાકારોના ૨૦ વર્ષની યાદો.",
+  },
+  "about.quote": {
+    en: "“Culture stays alive only when it is passionately remembered. Barodian exists so that no year of Baroda’s devotion quietly fades away.”",
+    gu: "“સંસ્કૃતિ ત્યારે જ જીવંત રહે છે જ્યારે તેને પ્રેમથી યાદ કરવામાં આવે. બરોડિયન છે જેથી વડોદરાની ભક્તિનું કોઈ વર્ષ વિસરાઈ ન જાય.”",
+  },
+  "about.coreBelief": { en: "Our Core Belief", gu: "અમારો મુખ્ય વિશ્વાસ" },
+  "about.chapter": { en: "Barodian Chapter", gu: "બરોડિયન પ્રકરણ" },
+  "about.pillarsEyebrow": { en: "Why It Matters", gu: "શા માટે મહત્વનું છે" },
+  "about.pillarsTitle": { en: "What We Stand For", gu: "અમારા મૂલ્યો" },
+  "about.pillarsDesc": {
+    en: "Barodian is more than just photos — it is an active movement to document and celebrate the people who make Vadodara magical.",
+    gu: "બરોડિયન ફક્ત ફોટા નથી — તે વડોદરાને જાદુઈ બનાવનારા લોકોને ઉજવવાનું એક જીવંત અભિયાન છે.",
+  },
+  "about.ctaEyebrow": { en: "Begin the Journey", gu: "સફર શરૂ કરો" },
+  "about.ctaTitle": { en: "Explore Two Decades of Devotion", gu: "ભક્તિના બે દાયકાની સફર" },
+  "about.ctaDesc": {
+    en: "Take a walk down Vadodara's historic streets. Relive the grand celebrations from 2006 to 2026.",
+    gu: "વડોદરાની ઐતિહાસિક શેરીઓમાં ફરી ફરો. ૨૦૦૬ થી ૨૦૨૬ સુધીની ભવ્ય ઉજવણી ફરી જીવો.",
+  },
+  "about.contribute": { en: "Contribute a Memory", gu: "તમારી યાદગીરી મોકલો" },
 };
 
 /** Shorthand used across the site: t("common.viewProfile"). */

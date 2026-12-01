@@ -21,6 +21,7 @@ export function YearCard({ year, photoCount = 0, offset = false }) {
               src={year.cover_image}
               alt={`Ganpati celebration in ${year.year}`}
               loading="lazy"
+              thumbWidth={600}
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108 group-hover:brightness-105"
             />
           ) : (
@@ -61,7 +62,7 @@ export function YearCard({ year, photoCount = 0, offset = false }) {
             <div className="mt-2.5 flex items-center gap-2">
               <span className="block h-0.5 w-8 bg-[#D88A32] transition-all duration-500 group-hover:w-16" />
               <span className="text-[11px] font-medium uppercase tracking-wider text-[#D88A32] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                View Archive →
+                {t("yearCard.viewArchive")}
               </span>
             </div>
           </div>

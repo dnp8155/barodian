@@ -71,7 +71,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }) {
             className="flex h-10 items-center gap-1.5 rounded-lg border border-[#F8F4EC]/20 bg-white/5 px-3 text-xs font-medium text-[#F8F4EC]/80 transition-colors hover:border-[#25D366] hover:bg-[#25D366]/15 hover:text-[#25D366]"
           >
             <Share2 className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">WhatsApp</span>
+            <span className="hidden sm:inline">{t("lightbox.whatsapp")}</span>
           </button>
 
           <button
@@ -81,7 +81,7 @@ export function Lightbox({ photos, index, onClose, onNavigate }) {
             className="flex h-10 items-center gap-1.5 rounded-lg border border-[#F8F4EC]/20 bg-white/5 px-3 text-xs font-medium text-[#F8F4EC]/80 transition-colors hover:border-[#D88A32] hover:bg-[#D88A32]/15 hover:text-[#D88A32]"
           >
             <Download className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Download</span>
+            <span className="hidden sm:inline">{t("lightbox.download")}</span>
           </button>
 
           <button

@@ -17,14 +17,14 @@ export function YearStrip({ years = [] }) {
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display text-sm font-semibold tracking-wider text-[#702D38] uppercase sm:text-base">
-                  Utsav Archive
+                  {t("strip.title")}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#D88A32]/15 px-2 py-0.5 text-[10px] font-medium text-[#D88A32]">
-                  <Sparkles className="h-2.5 w-2.5" /> 20+ Years
+                  <Sparkles className="h-2.5 w-2.5" /> {t("strip.badge")}
                 </span>
               </div>
               <p className="font-body text-xs text-foreground/60">
-                Browse historic Ganpati memories from Vadodara (2006 – 2026)
+                {t("strip.subtitle")}
               </p>
             </div>
           </div>
@@ -49,7 +49,7 @@ export function YearStrip({ years = [] }) {
               to="/gallery"
               className="shrink-0 rounded-lg bg-[#D88A32] px-4 py-2 font-display text-xs font-medium text-[#F8F4EC] transition-all duration-300 hover:bg-[#b87022] hover:shadow-md sm:text-sm"
             >
-              All Years →
+              {t("strip.allYears")}
             </Link>
           </div>
         </div>
@@ -59,30 +59,31 @@ export function YearStrip({ years = [] }) {
 }
 
 export function QuickStats() {
+  const { t } = useLanguage();
   const stats = [
     {
       icon: Camera,
-      value: "3,800+",
-      label: "Historic Photos",
-      sub: "Preserved high-res archive",
+      value: t("stats.photosVal"),
+      label: t("stats.photosLabel"),
+      sub: t("stats.photosSub"),
     },
     {
       icon: Calendar,
-      value: "2006–2026",
-      label: "20 Years of Utsav",
-      sub: "Two decades of devotion",
+      value: t("stats.yearsVal"),
+      label: t("stats.yearsLabel"),
+      sub: t("stats.yearsSub"),
     },
     {
       icon: Users,
-      value: "100+ Murtikars",
-      label: "Master Artisans",
-      sub: "Preserving traditional clay art",
+      value: t("stats.murtikarsVal"),
+      label: t("stats.murtikarsLabel"),
+      sub: t("stats.murtikarsSub"),
     },
     {
       icon: Drum,
-      value: "Dhol & DJ",
-      label: "Sound of Vadodara",
-      sub: "Rhythm & spirit of the city",
+      value: t("stats.soundVal"),
+      label: t("stats.soundLabel"),
+      sub: t("stats.soundSub"),
     },
   ];
 

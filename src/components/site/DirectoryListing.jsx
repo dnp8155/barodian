@@ -21,9 +21,18 @@ const searchableText = (item) =>
 export function DirectoryListing({ eyebrow, title, description, items, emptyText, to }) {
   const { t } = useLanguage();
   const [query, setQuery] = useState("");
+  const [selectedCity, setSelectedCity] = useState("ALL");
+
+  const cities = Array.from(
+    new Set(items.map((item) => (item.city || "").trim()).filter(Boolean))
+  ).sort();
 
   const needle = query.trim().toLowerCase();
-  const shown = needle ? items.filter((item) => searchableText(item).includes(needle)) : items;
+  const shown = items.filter((item) => {
+    const matchesCity = selectedCity === "ALL" || (item.city || "").trim() === selectedCity;
+    const matchesQuery = !needle || searchableText(item).includes(needle);
+    return matchesCity && matchesQuery;
+  });
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
@@ -45,6 +54,36 @@ export function DirectoryListing({ eyebrow, title, description, items, emptyText
           />
         </div>
       </div>
+
+      {cities.length > 1 && (
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedCity("ALL")}
+            className={`rounded-full px-3.5 py-1.5 font-body text-xs transition-colors ${
+              selectedCity === "ALL"
+                ? "bg-[#702D38] text-[#F8F4EC]"
+                : "border border-gold/40 bg-white/60 text-foreground/70 hover:border-[#702D38]"
+            }`}
+          >
+            {t("directory.allAreas")}
+          </button>
+          {cities.map((city) => (
+            <button
+              key={city}
+              type="button"
+              onClick={() => setSelectedCity(city)}
+              className={`rounded-full px-3.5 py-1.5 font-body text-xs transition-colors ${
+                selectedCity === city
+                  ? "bg-[#702D38] text-[#F8F4EC]"
+                  : "border border-gold/40 bg-white/60 text-foreground/70 hover:border-[#702D38]"
+              }`}
+            >
+              {city}
+            </button>
+          ))}
+        </div>
+      )}
 
       {items.length === 0 ? (
         <p className="mt-14 max-w-xl font-display text-xl leading-relaxed text-primary/55">{emptyText}</p>
