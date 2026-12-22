@@ -51,10 +51,11 @@ async function photosForFolder(accessToken, folder) {
  */
 export async function galleryFromDrive(b44) {
   try {
-    const folderId =
+    const rawFolderId =
       process.env.GOOGLE_DRIVE_FOLDER_ID ||
       (await folderIdFromSettings(b44)) ||
       "1-42PaEK9ejPOqOlJyOStDDDjACHqlQ3Q";
+    const folderId = rawFolderId.match(/folders\/([A-Za-z0-9_-]{10,})/)?.[1] || rawFolderId.trim();
     if (!folderId) return cache.key ? cache : null;
     if (cache.key === folderId && Date.now() - cache.at < FOLDER_FRESH_MS) return cache;
     if (cache.key !== folderId) folderPhotos = new Map();
