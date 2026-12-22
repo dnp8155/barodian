@@ -18,7 +18,7 @@ const cloudflareWorkersStub = {
     if (id === "cloudflare:workers") return "\0cloudflare:workers";
   },
   load(id) {
-    if (id === "\0cloudflare:workers") return "export const env = {}; export default {};";
+    if (id === "\0cloudflare:workers") return "export const env = {}; export const waitUntil = () => {}; export default {};";
   },
 };
 
