@@ -93,7 +93,8 @@ export async function galleryFromDrive(b44) {
     };
 
     return cache;
-  } catch {
+  } catch (err) {
+    console.error("[galleryFromDrive]", err);
     // A hiccup reading Drive shows the last good copy rather than a broken page.
     return cache.key ? cache : null;
   }
