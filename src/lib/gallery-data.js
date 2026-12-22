@@ -51,12 +51,22 @@ async function photosForFolder(accessToken, folder) {
  */
 export async function galleryFromDrive(b44) {
   try {
-    const folderId = await folderIdFromSettings(b44);
+    const folderId =
+      process.env.GOOGLE_DRIVE_FOLDER_ID ||
+      (await folderIdFromSettings(b44)) ||
+      "1-42PaEK9ejPOqOlJyOStDDDjACHqlQ3Q";
     if (!folderId) return cache.key ? cache : null;
     if (cache.key === folderId && Date.now() - cache.at < FOLDER_FRESH_MS) return cache;
     if (cache.key !== folderId) folderPhotos = new Map();
 
-    const { accessToken } = await b44.asServiceRole.connectors.getConnection("googledrive");
+    let accessToken = null;
+    try {
+      const conn = await b44.asServiceRole?.connectors?.getConnection?.("googledrive");
+      accessToken = conn?.accessToken ?? null;
+    } catch {
+      accessToken = null;
+    }
+    if (!accessToken && !process.env.GOOGLE_DRIVE_API_KEY) return cache.key ? cache : null;
 
     const folders = (await listDriveSubfolders(accessToken, folderId))
       .map((folder) => ({ id: folder.id, year: driveYearFromName(folder.name) }))
