@@ -16,9 +16,13 @@ export function driveYearFromName(name) {
 
 async function driveGet(accessToken, params) {
   const search = new URLSearchParams(params);
-  const response = await fetch(`${DRIVE_API}?${search}`, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
+  const headers = {};
+  if (accessToken) {
+    headers.Authorization = `Bearer ${accessToken}`;
+  } else if (process.env.GOOGLE_DRIVE_API_KEY) {
+    search.set("key", process.env.GOOGLE_DRIVE_API_KEY);
+  }
+  const response = await fetch(`${DRIVE_API}?${search}`, { headers });
   if (!response.ok) throw new Error(`Google Drive ${response.status}`);
   return await response.json();
 }
