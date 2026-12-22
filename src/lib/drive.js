@@ -25,7 +25,7 @@ export function toDisplayImageUrl(value, width = 1600) {
   if (!value) return "";
   const url = String(value).trim();
   const id = driveFileId(url);
-  return id ? `https://lh3.googleusercontent.com/d/${id}=w${width}` : url;
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${width}` : url;
 }
 
 /** Extracts a Google Drive folder id from a folder share link, or null. */

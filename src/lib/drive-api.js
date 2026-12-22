@@ -5,7 +5,7 @@ const FOLDER_MIME = "application/vnd.google-apps.folder";
 
 /** Public, renderable URL for one Drive file. */
 export function driveImageUrl(fileId, width = 1600) {
-  return `https://lh3.googleusercontent.com/d/${fileId}=w${width}`;
+  return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
 }
 
 /** Reads a year (e.g. 2026) out of a folder name like "Ganesh Utsav 2026". */
