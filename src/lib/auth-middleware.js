@@ -7,9 +7,32 @@ import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
 // a handler that never touches Base44 must still answer without them. The
 // platform sets those headers on every request that reaches the server; a
 // visitor's Authorization header makes the client act as that visitor.
+const noopEntity = {
+  list: async () => [],
+  filter: async () => [],
+  get: async () => null,
+  create: async () => ({}),
+  update: async () => ({}),
+  delete: async () => ({}),
+};
+const noopEntities = new Proxy({}, { get: () => noopEntity });
+const noopClient = {
+  entities: noopEntities,
+  auth: { me: async () => null },
+  asServiceRole: { entities: noopEntities },
+};
+
 const withGetBase44 = (next, request = getRequest()) => {
   let client;
-  return next({ context: { getBase44: () => (client ??= createClientFromRequest(request)) } });
+  return next({
+    context: {
+      getBase44: () => {
+        if (client) return client;
+        if (!request?.headers?.get?.("base44-app-id")) return (client = noopClient);
+        return (client = createClientFromRequest(request));
+      },
+    },
+  });
 };
 
 // Applied to every server function by src/start.js: sends the visitor's Base44
