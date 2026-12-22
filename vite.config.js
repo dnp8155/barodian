@@ -12,6 +12,16 @@ const NOT_PREBUNDLED = new Set(["react", "react-dom", "@base44/vite-plugin", "@t
 const { dependencies } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 const PREBUNDLE = Object.keys(dependencies).filter((name) => !NOT_PREBUNDLED.has(name));
 
+const cloudflareWorkersStub = {
+  name: "cloudflare-workers-stub",
+  resolveId(id) {
+    if (id === "cloudflare:workers") return "\0cloudflare:workers";
+  },
+  load(id) {
+    if (id === "\0cloudflare:workers") return "export const env = {}; export default {};";
+  },
+};
+
 export default defineConfig({
   optimizeDeps: { include: PREBUNDLE },
   environments: {
@@ -30,7 +40,7 @@ export default defineConfig({
       visualEditAgent: true,
     }),
     // No inspector: a restarted dev server would race the old one for port 9229 and crash.
-    ...(!process.env.VERCEL ? [cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false })] : []),
+    ...(!process.env.VERCEL ? [cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false })] : [cloudflareWorkersStub]),
     tanstackStart({ srcDirectory: "src" }),
     react(),
   ],
