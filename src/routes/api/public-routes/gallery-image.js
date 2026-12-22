@@ -22,8 +22,14 @@ export const Route = createFileRoute("/api/public-routes/gallery-image")({
         const width = WIDTH.test(requested) ? Math.min(Math.max(Number(requested), 100), 1600) : 1200;
 
         const b44 = context.getBase44();
-        const { accessToken } = await b44.asServiceRole.connectors.getConnection("googledrive");
-        const authorization = { Authorization: `Bearer ${accessToken}` };
+        let accessToken = null;
+        try {
+          const conn = await b44.asServiceRole?.connectors?.getConnection?.("googledrive");
+          accessToken = conn?.accessToken ?? null;
+        } catch {
+          accessToken = null;
+        }
+        const authorization = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
 
         const resized = await fetch(`https://drive.google.com/thumbnail?id=${id}&sz=w${width}`, {
           headers: authorization,
@@ -35,9 +41,11 @@ export const Route = createFileRoute("/api/public-routes/gallery-image")({
           });
         }
 
-        const upstream = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`, {
-          headers: authorization,
-        });
+        const apiKey = process.env.GOOGLE_DRIVE_API_KEY || "AIzaSyDlj0Xa1Sjx0TvEVfsAe_x-O_qrA2BWS0g";
+        const mediaUrl = accessToken
+          ? `https://www.googleapis.com/drive/v3/files/${id}?alt=media`
+          : `https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${apiKey}`;
+        const upstream = await fetch(mediaUrl, { headers: authorization });
         if (!upstream.ok) return new Response("Not found", { status: upstream.status });
 
         return new Response(upstream.body, {
