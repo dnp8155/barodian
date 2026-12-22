@@ -11,6 +11,9 @@ export default async function handler(req, res) {
       headers.set(key, Array.isArray(value) ? value.join(", ") : value);
     }
   }
+  if (!headers.has("base44-app-id") && process.env.BASE44_APP_ID) {
+    headers.set("base44-app-id", process.env.BASE44_APP_ID);
+  }
 
   const init = { method: req.method, headers };
   if (req.method !== "GET" && req.method !== "HEAD") {
