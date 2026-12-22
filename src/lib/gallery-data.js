@@ -66,7 +66,9 @@ export async function galleryFromDrive(b44) {
     } catch {
       accessToken = null;
     }
-    if (!accessToken && !process.env.GOOGLE_DRIVE_API_KEY) return cache.key ? cache : null;
+    if (!accessToken && !(process.env.GOOGLE_DRIVE_API_KEY || "AIzaSyDlj0Xa1Sjx0TvEVfsAe_x-O_qrA2BWS0g")) {
+      return cache.key ? cache : null;
+    }
 
     const folders = (await listDriveSubfolders(accessToken, folderId))
       .map((folder) => ({ id: folder.id, year: driveYearFromName(folder.name) }))

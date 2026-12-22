@@ -19,8 +19,8 @@ async function driveGet(accessToken, params) {
   const headers = {};
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
-  } else if (process.env.GOOGLE_DRIVE_API_KEY) {
-    search.set("key", process.env.GOOGLE_DRIVE_API_KEY);
+  } else {
+    search.set("key", process.env.GOOGLE_DRIVE_API_KEY || "AIzaSyDlj0Xa1Sjx0TvEVfsAe_x-O_qrA2BWS0g");
   }
   const response = await fetch(`${DRIVE_API}?${search}`, { headers });
   if (!response.ok) throw new Error(`Google Drive ${response.status}`);
